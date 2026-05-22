@@ -1,0 +1,115 @@
+2025-10-24 14:41:24,373 - __main__ - INFO - Starting COVID Voice Detection Web Application
+2025-10-24 14:41:24,375 - __main__ - INFO - Initializing COVID voice detector...
+2025-10-24 14:41:24,379 - app - INFO - Loading model from: models\random_forest_v1.0_20251021_030503
+2025-10-24 14:41:26,080 - inference - INFO - Model loaded from models\random_forest_v1.0_20251021_030503\random_forest_model.joblib
+2025-10-24 14:41:26,080 - app - INFO - COVID voice detector initialized successfully
+2025-10-24 14:41:26,081 - __main__ - INFO - COVID voice detector initialized successfully
+2025-10-24 14:41:26,084 - __main__ - INFO - Starting web server...
+2025-10-24 14:41:26,085 - __main__ - INFO - Access the application at: http://localhost:5000
+2025-10-24 14:41:26,128 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2025-10-24 14:41:26,129 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-24 14:42:22,789 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:42:22] "GET / HTTP/1.1" 200 -
+2025-10-24 14:42:23,196 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:42:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-24 14:42:40,831 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_69.wav
+2025-10-24 14:42:46,417 - inference - ERROR - Error making prediction: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (41,) + inhomogeneous part.
+2025-10-24 14:42:46,418 - app - ERROR - Analysis error: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (41,) + inhomogeneous part.
+2025-10-24 14:42:46,418 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:42:46] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 14:43:07,742 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_13.wav
+2025-10-24 14:43:07,822 - app - INFO - Analysis completed: Healthy (confidence: 0.47)
+2025-10-24 14:43:07,833 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:43:07] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:43:21,718 - app - INFO - Processing audio file: unhealthy_covid_44KHZvowel-a_27.wav
+2025-10-24 14:43:21,785 - app - INFO - Analysis completed: Healthy (confidence: 0.39666666666666667)
+2025-10-24 14:43:21,785 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:43:21] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:43:33,222 - app - INFO - Processing audio file: unhealthy_covid_44KHZvowel-a_27.wav
+2025-10-24 14:43:33,273 - app - INFO - Analysis completed: Healthy (confidence: 0.39666666666666667)
+2025-10-24 14:43:33,274 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:43:33] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:43:44,528 - app - INFO - Processing audio file: unhealthy_covid_44KHZvowel-a_442.wav
+2025-10-24 14:43:44,571 - inference - ERROR - Error making prediction: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (41,) + inhomogeneous part.
+2025-10-24 14:43:44,572 - app - ERROR - Analysis error: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (41,) + inhomogeneous part.
+2025-10-24 14:43:44,572 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:43:44] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 14:44:09,285 - app - INFO - Processing audio file: moderate_covid_44KHZvowel-a_146_frame_5.wav
+2025-10-24 14:44:09,351 - app - INFO - Analysis completed: COVID Positive (confidence: 0.73)
+2025-10-24 14:44:09,352 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:44:09] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:44:16,335 - app - INFO - Processing audio file: moderate_covid_44KHZvowel-a_146_frame_5.wav
+2025-10-24 14:44:16,376 - app - INFO - Analysis completed: COVID Positive (confidence: 0.73)
+2025-10-24 14:44:16,377 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:44:16] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:44:22,965 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_101_frame_109.wav
+2025-10-24 14:44:23,024 - app - INFO - Analysis completed: Healthy (confidence: 0.17333333333333334)
+2025-10-24 14:44:23,025 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:44:23] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:44:43,709 - app - INFO - Processing audio file: mild_covid_44KHZvowel-a_314_frame_56.wav
+2025-10-24 14:44:43,816 - app - INFO - Analysis completed: COVID Positive (confidence: 0.69)
+2025-10-24 14:44:43,817 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:44:43] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:45:44,394 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:45:44] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-24 14:45:49,439 - app - INFO - Processing audio file: recording.wav
+2025-10-24 14:45:49,470 - features.feature_extraction - ERROR - Error extracting features from uploads\temp_recording.wav: 
+2025-10-24 14:45:49,474 - app - ERROR - Analysis error: Failed to extract features from audio file
+2025-10-24 14:45:49,476 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:45:49] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 14:46:15,701 - app - INFO - Processing audio file: recording.wav
+2025-10-24 14:46:15,727 - features.feature_extraction - ERROR - Error extracting features from uploads\temp_recording.wav: 
+2025-10-24 14:46:15,728 - app - ERROR - Analysis error: Failed to extract features from audio file
+2025-10-24 14:46:15,729 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:46:15] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 14:46:39,412 - app - INFO - Processing audio file: recording.wav
+2025-10-24 14:46:39,436 - features.feature_extraction - ERROR - Error extracting features from uploads\temp_recording.wav: 
+2025-10-24 14:46:39,436 - app - ERROR - Analysis error: Failed to extract features from audio file
+2025-10-24 14:46:39,438 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:46:39] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 14:46:54,145 - app - INFO - Processing audio file: moderate_covid_44KHZvowel-a_149_frame_69.wav
+2025-10-24 14:46:54,212 - app - INFO - Analysis completed: COVID Positive (confidence: 0.87)
+2025-10-24 14:46:54,213 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:46:54] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:47:04,861 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_101_frame_102.wav
+2025-10-24 14:47:04,924 - app - INFO - Analysis completed: Healthy (confidence: 0.19333333333333333)
+2025-10-24 14:47:04,924 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:47:04] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:47:19,810 - app - INFO - Processing audio file: mild_covid_44KHZvowel-a_58_frame_78.wav
+2025-10-24 14:47:19,869 - app - INFO - Analysis completed: Healthy (confidence: 0.4866666666666667)
+2025-10-24 14:47:19,869 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:47:19] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 14:47:34,895 - app - INFO - Processing audio file: mild_covid_44KHZvowel-a_151_frame_60.wav
+2025-10-24 14:47:34,956 - app - INFO - Analysis completed: COVID Positive (confidence: 0.7366666666666667)
+2025-10-24 14:47:34,956 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 14:47:34] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 15:12:14,472 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_15_frame_57.wav
+2025-10-24 15:12:14,551 - app - INFO - Analysis completed: Healthy (confidence: 0.16)
+2025-10-24 15:12:14,551 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:12:14] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 15:26:28,581 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:26:28] "GET / HTTP/1.1" 200 -
+2025-10-24 15:26:29,958 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:26:29] "GET / HTTP/1.1" 200 -
+2025-10-24 15:28:35,111 - __main__ - INFO - Starting COVID Voice Detection Web Application
+2025-10-24 15:28:35,112 - __main__ - INFO - Initializing COVID voice detector...
+2025-10-24 15:28:35,112 - app - INFO - Loading model from: models\random_forest_v1.0_20251021_030503
+2025-10-24 15:28:36,520 - inference - INFO - Model loaded from models\random_forest_v1.0_20251021_030503\random_forest_model.joblib
+2025-10-24 15:28:36,520 - app - INFO - COVID voice detector initialized successfully
+2025-10-24 15:28:36,520 - __main__ - INFO - COVID voice detector initialized successfully
+2025-10-24 15:28:36,520 - __main__ - INFO - Starting web server...
+2025-10-24 15:28:36,521 - __main__ - INFO - Access the application at: http://localhost:5000
+2025-10-24 15:28:36,571 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2025-10-24 15:28:36,571 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-24 15:29:02,460 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:02] "GET / HTTP/1.1" 200 -
+2025-10-24 15:29:20,854 - app - INFO - Processing audio file: healthy_covid_44KHZvowel-a_101_frame_105.wav
+2025-10-24 15:29:26,347 - app - INFO - Analysis completed: Healthy (confidence: 0.13666666666666666)
+2025-10-24 15:29:26,348 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:26] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 15:29:26,373 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:26] "GET /results?data={"label":"Healthy","prediction":0,"probability":0.13666666666666666} HTTP/1.1" 200 -
+2025-10-24 15:29:43,845 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:43] "GET /dashboard HTTP/1.1" 200 -
+2025-10-24 15:29:43,888 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:43] "GET /api/dashboard HTTP/1.1" 200 -
+2025-10-24 15:29:43,895 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:43] "GET /api/activity HTTP/1.1" 200 -
+2025-10-24 15:29:56,155 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:29:56] "[33mGET /settings HTTP/1.1[0m" 404 -
+2025-10-24 15:30:05,018 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:05] "GET / HTTP/1.1" 200 -
+2025-10-24 15:30:26,379 - app - INFO - Processing audio file: mild_covid_44KHZvowel-a_170_frame_63.wav
+2025-10-24 15:30:26,504 - app - INFO - Analysis completed: COVID Positive (confidence: 0.9833333333333333)
+2025-10-24 15:30:26,505 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:26] "POST /analyze HTTP/1.1" 200 -
+2025-10-24 15:30:26,531 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:26] "GET /results?data={"label":"COVID%20Positive","prediction":1,"probability":0.9833333333333333} HTTP/1.1" 200 -
+2025-10-24 15:30:40,638 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:40] "GET /dashboard HTTP/1.1" 200 -
+2025-10-24 15:30:40,707 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:40] "GET /api/dashboard HTTP/1.1" 200 -
+2025-10-24 15:30:40,723 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:30:40] "GET /api/activity HTTP/1.1" 200 -
+2025-10-24 15:31:10,628 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:31:10] "GET / HTTP/1.1" 200 -
+2025-10-24 15:31:23,329 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:31:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-24 15:31:30,013 - app - INFO - Processing audio file: recording.wav
+2025-10-24 15:31:30,036 - features.feature_extraction - ERROR - Error extracting features from uploads\temp_recording.wav: 
+2025-10-24 15:31:30,041 - app - ERROR - Analysis error: Failed to extract features from audio file
+2025-10-24 15:31:30,043 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:31:30] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 15:31:35,268 - app - INFO - Processing audio file: recording.wav
+2025-10-24 15:31:35,290 - features.feature_extraction - ERROR - Error extracting features from uploads\temp_recording.wav: 
+2025-10-24 15:31:35,291 - app - ERROR - Analysis error: Failed to extract features from audio file
+2025-10-24 15:31:35,292 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:31:35] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-24 15:32:47,099 - werkzeug - INFO - 127.0.0.1 - - [24/Oct/2025 15:32:47] "GET / HTTP/1.1" 200 -

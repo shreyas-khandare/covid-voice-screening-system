@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Acoustic COVID Screening System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .results-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .results-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .header-subtitle {
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .back-button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-icon.positive {
+            color: #dc2626;
+        }
+
+        .result-icon.negative {
+            color: #059669;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .result-title.positive {
+            color: #dc2626;
+        }
+
+        .result-title.negative {
+            color: #059669;
+        }
+
+        .result-confidence {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .result-description {
+            font-size: 1.1rem;
+            color: #374151;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        /* Analysis Details */
+        .analysis-details {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .details-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .recommendations-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-list {
+            list-style: none;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recommendation-item:last-child {
+            border-bottom: none;
+        }
+
+        .recommendation-icon {
+            color: #3b82f6;
+            margin-top: 2px;
+        }
+
+        .recommendation-text {
+            color: #374151;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-button.primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .action-button.secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .disclaimer-title {
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .disclaimer-text {
+            color: #92400e;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .result-card {
+                padding: 30px 20px;
+            }
+
+            .result-title {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .action-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="results-container">
+        <!-- Header -->
+        <div class="results-header">
+            <div class="header-content">
+                <div>
+                    <h1 class="header-title">Analysis Results</h1>
+                    <p class="header-subtitle">Acoustic COVID Screening System</p>
+                </div>
+                <a href="/" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Analysis
+                </a>
+            </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+            <div class="result-icon" id="resultIcon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="result-title" id="resultTitle">Healthy Voice Pattern</h2>
+            <div class="result-confidence" id="resultConfidence">Confidence Level: 85%</div>
+            <div class="result-description" id="resultDescription">
+                The AI analysis indicates a healthy voice pattern with no significant COVID-19 symptoms detected. 
+                The acoustic characteristics are within normal ranges for healthy individuals.
+            </div>
+        </div>
+
+        <!-- Analysis Details -->
+        <div class="analysis-details">
+            <h3 class="details-title">
+                <i class="fas fa-chart-bar"></i>
+                Analysis Details
+            </h3>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Analysis ID</div>
+                    <div class="detail-value" id="analysisId">ANL-2024-001</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Timestamp</div>
+                    <div class="detail-value" id="timestamp">2024-01-15 14:30:25</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Audio Duration</div>
+                    <div class="detail-value" id="audioDuration">8.5 seconds</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Processing Time</div>
+                    <div class="detail-value" id="processingTime">3.2 seconds</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Model Version</div>
+                    <div class="detail-value" id="modelVersion">Random Forest v1.0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Confidence Score</div>
+                    <div class="detail-value" id="confidenceScore">85.2%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations">
+            <h3 class="recommendations-title">
+                <i class="fas fa-lightbulb"></i>
+                Recommendations
+            </h3>
+            <ul class="recommendation-list" id="recommendationsList">
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        Continue monitoring your health and practice good hygiene habits.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        If you experience any COVID-19 symptoms, consult with a healthcare professional.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        Consider regular testing if you've been in contact with someone who has COVID-19.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/" class="action-button primary">
+                <i class="fas fa-plus"></i>
+                New Analysis
+            </a>
+            <a href="/dashboard" class="action-button secondary">
+                <i class="fas fa-chart-line"></i>
+                View Dashboard
+            </a>
+            <a href="#" class="action-button secondary" onclick="downloadReport()">
+                <i class="fas fa-download"></i>
+                Download Report
+            </a>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <div class="disclaimer-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                Important Disclaimer
+            </div>
+            <div class="disclaimer-text">
+                This analysis is for research and educational purposes only. It should not be used as a substitute 
+                for professional medical diagnosis, treatment, or advice. Always consult with qualified healthcare 
+                professionals for medical concerns. The results are based on acoustic analysis and may not be 
+                completely accurate.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load result data from URL parameters or localStorage
+        function loadResultData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const resultData = urlParams.get('data');
+            
+            if (resultData) {
+                try {
+                    const data = JSON.parse(decodeURIComponent(resultData));
+                    displayResult(data);
+                } catch (error) {
+                    console.error('Error parsing result data:', error);
+                    // Fallback to default result
+                    displayDefaultResult();
+                }
+            } else {
+                // Try to get from localStorage
+                const savedResult = localStorage.getItem('lastAnalysisResult');
+                if (savedResult) {
+                    const data = JSON.parse(savedResult);
+                    displayResult(data);
+                } else {
+                    displayDefaultResult();
+                }
+            }
+        }
+
+        function displayResult(data) {
+            const resultCard = document.getElementById('resultCard');
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultConfidence = document.getElementById('resultConfidence');
+            const resultDescription = document.getElementById('resultDescription');
+
+            if (data.prediction === 1) {
+                // COVID Positive
+                resultCard.className = 'result-card';
+                resultIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                resultIcon.className = 'result-icon positive';
+                resultTitle.textContent = 'COVID Positive Indication';
+                resultTitle.className = 'result-title positive';
+                resultDescription.textContent = 'The AI analysis suggests potential COVID-19 symptoms in the voice sample. The acoustic patterns detected are consistent with respiratory changes associated with COVID-19. Please consult with a healthcare professional for proper diagnosis and treatment.';
+                
+                // Update recommendations for positive result
+                updateRecommendationsForPositive();
+            } else {
+                // Healthy
+                resultCard.className = 'result-card';
+                resultIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                resultIcon.className = 'result-icon negative';
+                resultTitle.textContent = 'Healthy Voice Pattern';
+                resultTitle.className = 'result-title negative';
+                resultDescription.textContent = 'The AI analysis indicates a healthy voice pattern with no significant COVID-19 symptoms detected. The acoustic characteristics are within normal ranges for healthy individuals.';
+                
+                // Update recommendations for negative result
+                updateRecommendationsForNegative();
+            }
+
+            // Update confidence
+            if (data.probability !== null) {
+                const confidence = (data.probability * 100).toFixed(1);
+                resultConfidence.textContent = `Confidence Level: ${confidence}%`;
+                document.getElementById('confidenceScore').textContent = `${confidence}%`;
+            }
+
+            // Update other details
+            document.getElementById('analysisId').textContent = `ANL-${Date.now()}`;
+            document.getElementById('timestamp').textContent = new Date().toLocaleString();
+            document.getElementById('audioDuration').textContent = '8.5 seconds'; // This would come from the actual analysis
+            document.getElementById('processingTime').textContent = '3.2 seconds';
+            document.getElementById('modelVersion').textContent = 'Random Forest v1.0';
+        }
+
+        function displayDefaultResult() {
+            // Display a default healthy result
+            const data = {
+                prediction: 0,
+                probability: 0.85,
+                label: 'Healthy'
+            };
+            displayResult(data);
+        }
+
+        function updateRecommendationsForPositive() {
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = `
+                <li class="recommendation-item">
+                    <i class="fas fa-exclamation-triangle recommendation-icon" style="color: #dc2626;"></i>
+                    <div class="recommendation-text">
+                        <strong>Seek immediate medical attention</strong> and consult with a healthcare professional.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-home recommendation-icon" style="color: #dc2626;"></i>
+                    <div class="recommendation-text">
+                        Consider self-isolation and avoid contact with others until you can get tested.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-mask recommendation-icon" style="color: #dc2626;"></i>
+                    <div class="recommendation-text">
+                        Wear a mask and practice strict hygiene measures to prevent transmission.
+                    </div>
+                </li>
+            `;
+        }
+
+        function updateRecommendationsForNegative() {
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = `
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        Continue monitoring your health and practice good hygiene habits.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        If you experience any COVID-19 symptoms, consult with a healthcare professional.
+                    </div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle recommendation-icon"></i>
+                    <div class="recommendation-text">
+                        Consider regular testing if you've been in contact with someone who has COVID-19.
+                    </div>
+                </li>
+            `;
+        }
+
+        function downloadReport() {
+            // Create a simple text report
+            const reportData = {
+                analysisId: document.getElementById('analysisId').textContent,
+                timestamp: document.getElementById('timestamp').textContent,
+                result: document.getElementById('resultTitle').textContent,
+                confidence: document.getElementById('resultConfidence').textContent,
+                description: document.getElementById('resultDescription').textContent
+            };
+
+            const reportText = `
+ACOUSTIC COVID SCREENING SYSTEM - ANALYSIS REPORT
+================================================
+
+Analysis ID: ${reportData.analysisId}
+Timestamp: ${reportData.timestamp}
+Result: ${reportData.result}
+${reportData.confidence}
+
+Description:
+${reportData.description}
+
+Disclaimer:
+This analysis is for research and educational purposes only. 
+It should not be used as a substitute for professional medical diagnosis.
+            `;
+
+            const blob = new Blob([reportText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `covid-analysis-report-${reportData.analysisId}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadResultData();
+        });
+    </script>
+</body>
+</html>

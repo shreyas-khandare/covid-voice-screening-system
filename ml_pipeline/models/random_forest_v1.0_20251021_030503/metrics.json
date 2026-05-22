@@ -1,0 +1,27 @@
+{
+    "best_params": {
+        "rf__max_depth": 30,
+        "rf__min_samples_leaf": 1,
+        "rf__min_samples_split": 2,
+        "rf__n_estimators": 300
+    },
+    "validation_accuracy": 0.8877672209026128,
+    "validation_f1": 0.8860759493670886,
+    "test": {
+        "accuracy": 0.8794536817102138,
+        "precision": 0.8872727272727273,
+        "recall": 0.8693586698337292,
+        "f1_score": 0.8782243551289742,
+        "roc_auc": 0.9522620330510435,
+        "confusion_matrix": [
+            [
+                749,
+                93
+            ],
+            [
+                110,
+                732
+            ]
+        ]
+    }
+}

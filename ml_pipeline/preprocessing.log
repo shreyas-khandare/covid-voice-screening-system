@@ -1,0 +1,10 @@
+2025-10-24 14:26:32,995 - __main__ - INFO - Starting ML pipeline
+2025-10-24 14:26:32,996 - __main__ - INFO - Step 1: Preprocessing audio files
+2025-10-24 14:26:32,996 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced healthy vowel a
+2025-10-24 14:26:32,997 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced mild vowel a
+2025-10-24 14:26:32,997 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced moderate vowel a
+2025-10-24 15:27:25,932 - __main__ - INFO - Starting ML pipeline
+2025-10-24 15:27:25,934 - __main__ - INFO - Step 1: Preprocessing audio files
+2025-10-24 15:27:25,935 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced healthy vowel a
+2025-10-24 15:27:25,936 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced mild vowel a
+2025-10-24 15:27:25,936 - preprocessing.audio_preprocessing - ERROR - Directory not found: d:\Final Year Project\sahil_develop\corona_data\1 dB silenced moderate vowel a
